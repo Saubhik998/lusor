@@ -1,7 +1,7 @@
 ---
 name: google-calendar
-description: Find a 60-minute meeting slot next workweek in Google Calendar for Android, or explain why availability cannot be verified.
-keywords: [calendar, availability, meeting, scheduling]
+description: Find a 60-minute meeting slot next workweek in Google Calendar for Android, explain missing availability, or preview recurrence and reminders in an unsaved event.
+keywords: [calendar, availability, meeting, scheduling, recurrence, reminders]
 platform: android
 app_package: com.google.android.calendar
 author: towtu
@@ -18,5 +18,15 @@ For a requested meeting, use the device's local time zone. Establish complete av
 Scan Monday through Friday chronologically. Reuse a current snapshot where safe. The earliest fully covered day with a qualifying slot suffices once all earlier days are excluded. Find the earliest 60-minute interval within 09:00 to 17:00, excluding 12:00 to 13:00 and the 30 minutes before and after each busy interval. Report that no slot exists only after all five days have complete coverage. Show the proposed title, calendar, local date and time and obtain explicit approval before creating anything. Do not invite people or alter sync settings without separate authorization.
 
 After approval, reread the same covered scope and its boundary intervals and check for an existing matching event. If availability changed, a duplicate exists, coverage is incomplete, or the result is ambiguous, stop and ask for a new decision. Use Android ACTION_INSERT to prefill the approved draft. Inspect its title, date, time, time zone and calendar before saving. Confirm `Does not repeat` and no guests. Stop if any field differs from the approved details. Save at most once. After a save, reread and verify the title, date, time and calendar, and confirm the matching event appears exactly once. If the save outcome is uncertain, inspect before any further action. Never blindly save again.
+
+## Preview a new event
+
+For a requested preview, start in Schedule view. Open `Creation menu`, choose `Event` and verify the blank editor, selected calendar and dates. Enter the title in `Add title`. If the keyboard hides options, press Back once and check that the editor is still open. Stop before Save. Never add guests or change a calendar setting during a preview.
+
+* **Custom recurrence.** Open `Does not repeat`, then `Custom…`. Set the interval and verify the unit. On the tested Sunday-first row, the two T controls are Tuesday and Thursday. Check the entire weekday order and the selected start day before choosing the second T for Thursday. Stop if the order is unclear. Select `Ends on`, open its date, verify the month and year, choose the day and confirm with `OK`. Verify the checked end date and selected weekdays before `Done`. Reopen the repeat summary to check the full weekday names, interval and end date, then return to the editor.
+* **Reminders.** Use a full snapshot for the notification text. Scroll up within the editor if the list is cut off. The timed draft showed a 30-minute default. Tapping its text left the editor unchanged. For an unwanted single default, use the adjacent `Remove notification` and verify removal. Use `Add notification` once per requested offset, checking the list after each choice. Verify the exact values and count, including any defaults.
+* **All-day.** Verify the switch beside `All-day` is checked and the dates are correct. Recheck reminders after switching. The timed default changed to `The day before at 17:00` on the tested account. For a prior morning reminder, replace that default with `The day before at 9:00` and check the final list.
+
+After checking the requested preview, use `Cancel` and confirm `Discard` only for the draft you opened. Verify the previous view returned and the draft is gone. Ask before saving, deleting or inviting anyone.
 
 Inspect each fresh screen before acting. Match one intended control uniquely and use its current ref and seq. Obtain a new snapshot after each action. Stop on unexpected dialogs, unknown screens, ambiguous controls, or errors. On stale_ref during safe navigation, read again and resolve the control once. Never retry Save.
